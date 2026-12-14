@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeHaven | Private Luxury Acquisitions & Real Estate</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#E6CA65',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0b0f17] text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-gold-500 selection:text-black font-sans">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800/80 bg-[#0b0f17]/95 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-10 h-10 border border-gold-500/60 rounded-sm flex items-center justify-center font-serif text-xl font-bold text-gold-400 bg-gold-500/5 shadow-lg shadow-gold-500/10">
+                    PH
+                </div>
+                <div>
+                    <span class="text-xl font-serif tracking-widest uppercase font-bold text-white">Prime<span class="text-gold-400">Haven</span></span>
+                    <p class="text-[9px] uppercase tracking-[0.25em] text-slate-400">Private Client Advisory</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gold-500/10 text-gold-400 border border-gold-500/20">
+                    <span class="w-2 h-2 mr-2 bg-gold-400 rounded-full animate-pulse"></span>
+                    Private Escrow Open
+                </span>
+                <button onclick="openFormModal('General Portfolio Inquiry')" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-lg shadow-gold-500/20 transition transform active:scale-95">
+                    Acquisition Desk
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
+        <span class="text-xs uppercase tracking-[0.3em] font-semibold text-gold-400 bg-gold-500/10 border border-gold-500/20 px-3 py-1 rounded-full">
+            Discreet Portfolio • $750K to $5M+
+        </span>
+        <h1 class="text-4xl sm:text-6xl font-serif font-bold text-white tracking-tight mt-5 leading-tight max-w-4xl mx-auto">
+            Curated Architectural Masterpieces & Off-Market Estates.
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+            Representing discerning high-net-worth buyers, family offices, and institutional investors. Fast-track private showings with our Managing Directors.
+        </p>
+
+        <!-- Metrics Bar -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto border-y border-slate-800/80 py-5">
+            <div>
+                <p class="text-2xl font-serif font-bold text-gold-400">$180M+</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">Closed Volume</p>
+            </div>
+            <div>
+                <p class="text-2xl font-serif font-bold text-white">&lt;15 Mins</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">VIP Speed-to-Lead</p>
+            </div>
+            <div>
+                <p class="text-2xl font-serif font-bold text-gold-400">100%</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">Discreet Verification</p>
+            </div>
+            <div>
+                <p class="text-2xl font-serif font-bold text-white">4 Tiers</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">Automated Triage</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Portfolio Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-2xl font-serif font-bold text-white">Active Prime Listings</h2>
+                <p class="text-xs text-slate-400">Select any estate below to inspect private specifications & full photo galleries.</p>
+            </div>
+            <span class="text-xs text-gold-400 font-mono">Showing 4 Exclusive Properties</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Card 1 -->
+            <div onclick="openPropertyModal(0)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Bel Air Villa" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-gold-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-gold-500/30">
+                            VIP Showcase
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $3,200,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">The Bel Air Modern Villa</h3>
+                        <p class="text-xs text-slate-400 mt-1">Bel Air, Los Angeles, CA</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>5 Beds</span>
+                            <span>•</span>
+                            <span>6 Baths</span>
+                            <span>•</span>
+                            <span>6,400 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="openPropertyModal(1)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Biscayne Bay Penthouse" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-indigo-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-indigo-500/30">
+                            Off-Market
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $1,850,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">Biscayne Bay Penthouse</h3>
+                        <p class="text-xs text-slate-400 mt-1">Brickell, Miami, FL</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>3 Beds</span>
+                            <span>•</span>
+                            <span>3.5 Baths</span>
+                            <span>•</span>
+                            <span>3,100 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="openPropertyModal(2)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Aspen Mountain Estate" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-gold-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-gold-500/30">
+                            Ultra Luxury
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $4,750,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">Aspen Ridge Ski Estate</h3>
+                        <p class="text-xs text-slate-400 mt-1">Red Mountain, Aspen, CO</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>6 Beds</span>
+                            <span>•</span>
+                            <span>7 Baths</span>
+                            <span>•</span>
+                            <span>7,800 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div onclick="openPropertyModal(3)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Tribeca Loft" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-emerald-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-emerald-500/30">
+                            Available Now
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $2,400,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">Tribeca Cast-Iron Loft</h3>
+                        <p class="text-xs text-slate-400 mt-1">Franklin St, Tribeca, NYC</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>3 Beds</span>
+                            <span>•</span>
+                            <span>3 Baths</span>
+                            <span>•</span>
+                            <span>2,900 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- UPGRADED PROPERTY DETAIL & PHOTO GALLERY MODAL -->
+    <div id="propertyModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative my-auto animate-in fade-in zoom-in duration-200">
+            
+            <!-- Close Button -->
+            <button onclick="closePropertyModal()" class="absolute top-4 right-4 z-20 bg-slate-950/80 hover:bg-slate-800 text-white w-9 h-9 rounded-full flex items-center justify-center border border-slate-700">
+                ✕
+            </button>
+            
+            <!-- Main Hero Image Display -->
+            <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-950">
+                <img id="modalMainImg" src="" alt="Property" class="w-full h-full object-cover transition-all duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/20"></div>
+                
+                <div class="absolute bottom-4 left-6">
+                    <span id="modalBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-gold-500 text-black"></span>
+                    <h3 id="modalTitle" class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1"></h3>
+                    <p id="modalLocation" class="text-xs text-slate-300"></p>
+                </div>
+                <div class="absolute bottom-4 right-6">
+                    <p id="modalPrice" class="text-2xl sm:text-3xl font-mono font-bold text-gold-400"></p>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                
+                <!-- Clickable Photo Thumbnails Strip -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] uppercase font-bold text-gold-400 tracking-wider">Photo Gallery (Click to Inspect)</span>
+                        <span class="text-[10px] text-slate-400">4 Architectural Angles</span>
+                    </div>
+                    <div id="modalThumbnails" class="grid grid-cols-4 gap-2">
+                        <!-- Thumbnails injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Specs Bar -->
+                <div id="modalSpecs" class="grid grid-cols-3 gap-2 text-center border-y border-slate-800 py-3 text-xs">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <h4 class="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1">Architectural Features & Private Amenities</h4>
+                    <p id="modalDesc" class="text-xs text-slate-300 leading-relaxed font-light"></p>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-2 flex gap-3">
+                    <button id="modalInquireBtn" onclick="inquireFromProperty()" class="flex-1 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 text-xs font-bold uppercase tracking-wider py-3.5 rounded-xl shadow-xl shadow-gold-500/20 transition transform active:scale-95">
+                        Inquire On This Estate →
+                    </button>
+                    <button onclick="closePropertyModal()" class="px-5 py-3.5 rounded-xl border border-slate-700 text-xs text-slate-400 hover:text-white hover:bg-slate-800">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- VIP INQUIRY FORM MODAL -->
+    <div id="formModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 shadow-2xl relative">
+            <button onclick="closeFormModal()" class="absolute top-4 right-4 bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm border border-slate-600">
+                ✕
+            </button>
+            <div class="mb-4 border-b border-slate-800 pb-3">
+                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Private Client Desk</span>
+                <h3 id="formModalTitle" class="text-xl font-serif font-bold text-white">Discreet Acquisition Inquiry</h3>
+                <p class="text-xs text-slate-400">Evaluated in under 15 minutes by Senior Managing Directors.</p>
+            </div>
+            <!-- Embedded n8n Form iframe -->
+            <div class="w-full bg-white rounded-xl overflow-hidden shadow-2xl">
+                <iframe 
+                    src="http://localhost:5678/form/83678646-e8fd-48e0-b45f-638e7979c6f8" 
+                    class="w-full h-[650px] border-0"
+                    title="PrimeHaven Private Lead Form">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500 bg-[#0b0f17]">
+        <p>© 2025 PrimeHaven Luxury Real Estate LLC • Beverly Hills • Miami • New York • Aspen</p>
+    </footer>
+
+    <!-- Interactive Logic Script with Multi-Photo Gallery -->
+    <script>
+        const properties = [
+            {
+                title: "The Bel Air Modern Villa",
+                location: "Bel Air, Los Angeles, CA",
+                price: "$3,200,000",
+                badge: "VIP Showcase",
+                images: [
+                    { label: "Exterior & Pool", url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Living Lounge", url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Chef's Kitchen", url: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Sunset Terrace", url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>5 Beds</span> • <span>6 Baths</span> • <span>6,400 Sq Ft</span>",
+                desc: "An architectural marvel tucked away behind private gates. Features zero-edge infinity pool overlooking the canyon, temperature-controlled 800-bottle wine cellar, private wellness sauna, and motorized glass walls."
+            },
+            {
+                title: "Biscayne Bay Penthouse",
+                location: "Brickell, Miami, FL",
+                price: "$1,850,000",
+                badge: "Off-Market",
+                images: [
+                    { label: "Bay View Terrace", url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Grand Salon", url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Master Suite", url: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Ocean Horizon", url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>3 Beds</span> • <span>3.5 Baths</span> • <span>3,100 Sq Ft</span>",
+                desc: "Flow-through penthouse residence offering 270-degree direct Atlantic and skyline views. Includes 1,200 sq ft wrap-around terrace, private elevator foyer, 2 assigned yacht slips, and 24/7 concierge."
+            },
+            {
+                title: "Aspen Ridge Ski Estate",
+                location: "Red Mountain, Aspen, CO",
+                price: "$4,750,000",
+                badge: "Ultra Luxury",
+                images: [
+                    { label: "Lodge Exterior", url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Stone Fireplace", url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Custom Kitchen", url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Mountain View", url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>6 Beds</span> • <span>7 Baths</span> • <span>7,800 Sq Ft</span>",
+                desc: "Direct ski-in / ski-out access with heated motor court. Handcrafted timber and stone finishes, chef's kitchen, custom cinema room, heated outdoor pool, and private oxygen-enriched master wing."
+            },
+            {
+                title: "Tribeca Cast-Iron Loft",
+                location: "Franklin St, Tribeca, NYC",
+                price: "$2,400,000",
+                badge: "Available Now",
+                images: [
+                    { label: "Main Gallery", url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Brick Dining", url: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Loft Suite", url: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Marble Bath", url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>3 Beds</span> • <span>3 Baths</span> • <span>2,900 Sq Ft</span>",
+                desc: "Historic cast-iron architecture with 13-foot ceilings and authentic exposed brick. Features key-in-elevator access, Calacatta marble island, gas fireplace, and low monthly carrying costs."
+            }
+        ];
+
+        let selectedPropTitle = "";
+
+        function openPropertyModal(index) {
+            const prop = properties[index];
+            selectedPropTitle = prop.title;
+            
+            // Set first image as main
+            setMainImage(prop.images[0].url);
+
+            document.getElementById('modalTitle').innerText = prop.title;
+            document.getElementById('modalLocation').innerText = prop.location;
+            document.getElementById('modalPrice').innerText = prop.price;
+            document.getElementById('modalBadge').innerText = prop.badge;
+            document.getElementById('modalSpecs').innerHTML = prop.specs;
+            document.getElementById('modalDesc').innerText = prop.desc;
+
+            // Render Thumbnails
+            const thumbContainer = document.getElementById('modalThumbnails');
+            thumbContainer.innerHTML = '';
+            prop.images.forEach((img, i) => {
+                const thumb = document.createElement('div');
+                thumb.className = `relative cursor-pointer rounded-lg overflow-hidden border-2 aspect-[4/3] group transition ${i === 0 ? 'border-gold-500' : 'border-slate-800 hover:border-slate-600'}`;
+                thumb.innerHTML = `
+                    <img src="${img.url}" alt="${img.label}" class="w-full h-full object-cover">
+                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-center text-slate-300 py-0.5 truncate">${img.label}</span>
+                `;
+                thumb.onclick = () => {
+                    setMainImage(img.url);
+                    // Update active thumbnail border
+                    Array.from(thumbContainer.children).forEach(c => c.className = c.className.replace('border-gold-500', 'border-slate-800'));
+                    thumb.className = thumb.className.replace('border-slate-800', 'border-gold-500');
+                };
+                thumbContainer.appendChild(thumb);
+            });
+
+            document.getElementById('propertyModal').classList.remove('hidden');
+        }
+
+        function setMainImage(url) {
+            const mainImg = document.getElementById('modalMainImg');
+            mainImg.src = url;
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').classList.add('hidden');
+        }
+
+        function inquireFromProperty() {
+            closePropertyModal();
+            openFormModal(selectedPropTitle);
+        }
+
+        function openFormModal(title) {
+            if(title) {
+                document.getElementById('formModalTitle').innerText = "Inquiry: " + title;
+            } else {
+                document.getElementById('formModalTitle').innerText = "Discreet Acquisition Inquiry";
+            }
+            document.getElementById('formModal').classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeHaven | Private Luxury Acquisitions & Real Estate</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            400: '#E6CA65',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0b0f17] text-slate-100 min-h-screen flex flex-col justify-between antialiased selection:bg-gold-500 selection:text-black font-sans">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-slate-800/80 bg-[#0b0f17]/95 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-10 h-10 border border-gold-500/60 rounded-sm flex items-center justify-center font-serif text-xl font-bold text-gold-400 bg-gold-500/5 shadow-lg shadow-gold-500/10">
+                    PH
+                </div>
+                <div>
+                    <span class="text-xl font-serif tracking-widest uppercase font-bold text-white">Prime<span class="text-gold-400">Haven</span></span>
+                    <p class="text-[9px] uppercase tracking-[0.25em] text-slate-400">Private Client Advisory</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gold-500/10 text-gold-400 border border-gold-500/20">
+                    <span class="w-2 h-2 mr-2 bg-gold-400 rounded-full animate-pulse"></span>
+                    Private Escrow Open
+                </span>
+                <button onclick="openFormModal('General Portfolio Inquiry')" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg shadow-lg shadow-gold-500/20 transition transform active:scale-95">
+                    Acquisition Desk
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 text-center">
+        <span class="text-xs uppercase tracking-[0.3em] font-semibold text-gold-400 bg-gold-500/10 border border-gold-500/20 px-3 py-1 rounded-full">
+            Discreet Portfolio • $750K to $5M+
+        </span>
+        <h1 class="text-4xl sm:text-6xl font-serif font-bold text-white tracking-tight mt-5 leading-tight max-w-4xl mx-auto">
+            Curated Architectural Masterpieces & Off-Market Estates.
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
+            Representing discerning high-net-worth buyers, family offices, and institutional investors. Fast-track private showings with our Managing Directors.
+        </p>
+
+        <!-- Metrics Bar -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto border-y border-slate-800/80 py-5">
+            <div>
+                <p class="text-2xl font-serif font-bold text-gold-400">$180M+</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">Closed Volume</p>
+            </div>
+            <div>
+                <p class="text-2xl font-serif font-bold text-white">&lt;15 Mins</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">VIP Speed-to-Lead</p>
+            </div>
+            <div>
+                <p class="text-2xl font-serif font-bold text-gold-400">100%</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">Discreet Verification</p>
+            </div>
+            <div>
+                <p class="text-2xl font-serif font-bold text-white">4 Tiers</p>
+                <p class="text-[10px] uppercase text-slate-500 tracking-wider mt-1">Automated Triage</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Portfolio Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-2xl font-serif font-bold text-white">Active Prime Listings</h2>
+                <p class="text-xs text-slate-400">Select any estate below to inspect private specifications & full photo galleries.</p>
+            </div>
+            <span class="text-xs text-gold-400 font-mono">Showing 4 Exclusive Properties</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Card 1 -->
+            <div onclick="openPropertyModal(0)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Bel Air Villa" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-gold-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-gold-500/30">
+                            VIP Showcase
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $3,200,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">The Bel Air Modern Villa</h3>
+                        <p class="text-xs text-slate-400 mt-1">Bel Air, Los Angeles, CA</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>5 Beds</span>
+                            <span>•</span>
+                            <span>6 Baths</span>
+                            <span>•</span>
+                            <span>6,400 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="openPropertyModal(1)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Biscayne Bay Penthouse" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-indigo-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-indigo-500/30">
+                            Off-Market
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $1,850,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">Biscayne Bay Penthouse</h3>
+                        <p class="text-xs text-slate-400 mt-1">Brickell, Miami, FL</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>3 Beds</span>
+                            <span>•</span>
+                            <span>3.5 Baths</span>
+                            <span>•</span>
+                            <span>3,100 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="openPropertyModal(2)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80" alt="Aspen Mountain Estate" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-gold-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-gold-500/30">
+                            Ultra Luxury
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $4,750,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">Aspen Ridge Ski Estate</h3>
+                        <p class="text-xs text-slate-400 mt-1">Red Mountain, Aspen, CO</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>6 Beds</span>
+                            <span>•</span>
+                            <span>7 Baths</span>
+                            <span>•</span>
+                            <span>7,800 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div onclick="openPropertyModal(3)" class="bg-slate-900/80 border border-slate-800 hover:border-gold-500/50 rounded-2xl overflow-hidden shadow-xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group flex flex-col justify-between">
+                <div>
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" alt="Tribeca Loft" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-slate-950/80 backdrop-blur text-emerald-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border border-emerald-500/30">
+                            Available Now
+                        </span>
+                        <span class="absolute bottom-3 right-3 bg-slate-950/90 text-white font-mono text-sm px-2.5 py-1 rounded font-semibold border border-slate-700">
+                            $2,400,000
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-serif font-bold text-white group-hover:text-gold-400 transition">Tribeca Cast-Iron Loft</h3>
+                        <p class="text-xs text-slate-400 mt-1">Franklin St, Tribeca, NYC</p>
+                        <div class="mt-4 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-3">
+                            <span>3 Beds</span>
+                            <span>•</span>
+                            <span>3 Baths</span>
+                            <span>•</span>
+                            <span>2,900 Sq Ft</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="px-5 pb-5">
+                    <button class="w-full bg-slate-800 hover:bg-gold-500 hover:text-black text-slate-300 text-xs font-semibold py-2 rounded-lg transition border border-slate-700/60">
+                        View Gallery & Specs →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- UPGRADED PROPERTY DETAIL & PHOTO GALLERY MODAL -->
+    <div id="propertyModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative my-auto animate-in fade-in zoom-in duration-200">
+            
+            <!-- Close Button -->
+            <button onclick="closePropertyModal()" class="absolute top-4 right-4 z-20 bg-slate-950/80 hover:bg-slate-800 text-white w-9 h-9 rounded-full flex items-center justify-center border border-slate-700">
+                ✕
+            </button>
+            
+            <!-- Main Hero Image Display -->
+            <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-950">
+                <img id="modalMainImg" src="" alt="Property" class="w-full h-full object-cover transition-all duration-300">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-black/20"></div>
+                
+                <div class="absolute bottom-4 left-6">
+                    <span id="modalBadge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-gold-500 text-black"></span>
+                    <h3 id="modalTitle" class="text-2xl sm:text-3xl font-serif font-bold text-white mt-1"></h3>
+                    <p id="modalLocation" class="text-xs text-slate-300"></p>
+                </div>
+                <div class="absolute bottom-4 right-6">
+                    <p id="modalPrice" class="text-2xl sm:text-3xl font-mono font-bold text-gold-400"></p>
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                
+                <!-- Clickable Photo Thumbnails Strip -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[10px] uppercase font-bold text-gold-400 tracking-wider">Photo Gallery (Click to Inspect)</span>
+                        <span class="text-[10px] text-slate-400">4 Architectural Angles</span>
+                    </div>
+                    <div id="modalThumbnails" class="grid grid-cols-4 gap-2">
+                        <!-- Thumbnails injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Specs Bar -->
+                <div id="modalSpecs" class="grid grid-cols-3 gap-2 text-center border-y border-slate-800 py-3 text-xs">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <h4 class="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1">Architectural Features & Private Amenities</h4>
+                    <p id="modalDesc" class="text-xs text-slate-300 leading-relaxed font-light"></p>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-2 flex gap-3">
+                    <button id="modalInquireBtn" onclick="inquireFromProperty()" class="flex-1 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 text-xs font-bold uppercase tracking-wider py-3.5 rounded-xl shadow-xl shadow-gold-500/20 transition transform active:scale-95">
+                        Inquire On This Estate →
+                    </button>
+                    <button onclick="closePropertyModal()" class="px-5 py-3.5 rounded-xl border border-slate-700 text-xs text-slate-400 hover:text-white hover:bg-slate-800">
+                        Close
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- VIP INQUIRY FORM MODAL -->
+    <div id="formModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 shadow-2xl relative">
+            <button onclick="closeFormModal()" class="absolute top-4 right-4 bg-slate-800 hover:bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm border border-slate-600">
+                ✕
+            </button>
+            <div class="mb-4 border-b border-slate-800 pb-3">
+                <span class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold">Private Client Desk</span>
+                <h3 id="formModalTitle" class="text-xl font-serif font-bold text-white">Discreet Acquisition Inquiry</h3>
+                <p class="text-xs text-slate-400">Evaluated in under 15 minutes by Senior Managing Directors.</p>
+            </div>
+            <!-- Embedded n8n Form iframe -->
+            <div class="w-full bg-white rounded-xl overflow-hidden shadow-2xl">
+                <iframe 
+                    src="http://localhost:5678/form/83678646-e8fd-48e0-b45f-638e7979c6f8" 
+                    class="w-full h-[650px] border-0"
+                    title="PrimeHaven Private Lead Form">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500 bg-[#0b0f17]">
+        <p>© 2025 PrimeHaven Luxury Real Estate LLC • Beverly Hills • Miami • New York • Aspen</p>
+    </footer>
+
+    <!-- Interactive Logic Script with Multi-Photo Gallery -->
+    <script>
+        const properties = [
+            {
+                title: "The Bel Air Modern Villa",
+                location: "Bel Air, Los Angeles, CA",
+                price: "$3,200,000",
+                badge: "VIP Showcase",
+                images: [
+                    { label: "Exterior & Pool", url: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Living Lounge", url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Chef's Kitchen", url: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Sunset Terrace", url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>5 Beds</span> • <span>6 Baths</span> • <span>6,400 Sq Ft</span>",
+                desc: "An architectural marvel tucked away behind private gates. Features zero-edge infinity pool overlooking the canyon, temperature-controlled 800-bottle wine cellar, private wellness sauna, and motorized glass walls."
+            },
+            {
+                title: "Biscayne Bay Penthouse",
+                location: "Brickell, Miami, FL",
+                price: "$1,850,000",
+                badge: "Off-Market",
+                images: [
+                    { label: "Bay View Terrace", url: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Grand Salon", url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Master Suite", url: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Ocean Horizon", url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>3 Beds</span> • <span>3.5 Baths</span> • <span>3,100 Sq Ft</span>",
+                desc: "Flow-through penthouse residence offering 270-degree direct Atlantic and skyline views. Includes 1,200 sq ft wrap-around terrace, private elevator foyer, 2 assigned yacht slips, and 24/7 concierge."
+            },
+            {
+                title: "Aspen Ridge Ski Estate",
+                location: "Red Mountain, Aspen, CO",
+                price: "$4,750,000",
+                badge: "Ultra Luxury",
+                images: [
+                    { label: "Lodge Exterior", url: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Stone Fireplace", url: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Custom Kitchen", url: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Mountain View", url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>6 Beds</span> • <span>7 Baths</span> • <span>7,800 Sq Ft</span>",
+                desc: "Direct ski-in / ski-out access with heated motor court. Handcrafted timber and stone finishes, chef's kitchen, custom cinema room, heated outdoor pool, and private oxygen-enriched master wing."
+            },
+            {
+                title: "Tribeca Cast-Iron Loft",
+                location: "Franklin St, Tribeca, NYC",
+                price: "$2,400,000",
+                badge: "Available Now",
+                images: [
+                    { label: "Main Gallery", url: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Brick Dining", url: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Loft Suite", url: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80" },
+                    { label: "Marble Bath", url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80" }
+                ],
+                specs: "<span>3 Beds</span> • <span>3 Baths</span> • <span>2,900 Sq Ft</span>",
+                desc: "Historic cast-iron architecture with 13-foot ceilings and authentic exposed brick. Features key-in-elevator access, Calacatta marble island, gas fireplace, and low monthly carrying costs."
+            }
+        ];
+
+        let selectedPropTitle = "";
+
+        function openPropertyModal(index) {
+            const prop = properties[index];
+            selectedPropTitle = prop.title;
+            
+            // Set first image as main
+            setMainImage(prop.images[0].url);
+
+            document.getElementById('modalTitle').innerText = prop.title;
+            document.getElementById('modalLocation').innerText = prop.location;
+            document.getElementById('modalPrice').innerText = prop.price;
+            document.getElementById('modalBadge').innerText = prop.badge;
+            document.getElementById('modalSpecs').innerHTML = prop.specs;
+            document.getElementById('modalDesc').innerText = prop.desc;
+
+            // Render Thumbnails
+            const thumbContainer = document.getElementById('modalThumbnails');
+            thumbContainer.innerHTML = '';
+            prop.images.forEach((img, i) => {
+                const thumb = document.createElement('div');
+                thumb.className = `relative cursor-pointer rounded-lg overflow-hidden border-2 aspect-[4/3] group transition ${i === 0 ? 'border-gold-500' : 'border-slate-800 hover:border-slate-600'}`;
+                thumb.innerHTML = `
+                    <img src="${img.url}" alt="${img.label}" class="w-full h-full object-cover">
+                    <span class="absolute bottom-0 inset-x-0 bg-black/70 text-[9px] text-center text-slate-300 py-0.5 truncate">${img.label}</span>
+                `;
+                thumb.onclick = () => {
+                    setMainImage(img.url);
+                    // Update active thumbnail border
+                    Array.from(thumbContainer.children).forEach(c => c.className = c.className.replace('border-gold-500', 'border-slate-800'));
+                    thumb.className = thumb.className.replace('border-slate-800', 'border-gold-500');
+                };
+                thumbContainer.appendChild(thumb);
+            });
+
+            document.getElementById('propertyModal').classList.remove('hidden');
+        }
+
+        function setMainImage(url) {
+            const mainImg = document.getElementById('modalMainImg');
+            mainImg.src = url;
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').classList.add('hidden');
+        }
+
+        function inquireFromProperty() {
+            closePropertyModal();
+            openFormModal(selectedPropTitle);
+        }
+
+        function openFormModal(title) {
+            if(title) {
+                document.getElementById('formModalTitle').innerText = "Inquiry: " + title;
+            } else {
+                document.getElementById('formModalTitle').innerText = "Discreet Acquisition Inquiry";
+            }
+            document.getElementById('formModal').classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
